@@ -11,6 +11,7 @@ public partial class GameStateSystemGroup : ComponentSystemGroup {}
 public partial class GameInputSystemGroup : ComponentSystemGroup {}
 
 [UpdateInGroup(typeof(SimulationSystemGroup), OrderFirst = true)]
+[UpdateAfter(typeof(GameInputSystemGroup))]
 [UpdateAfter(typeof(FixedStepSimulationSystemGroup))]
 [UpdateBefore(typeof(VariableRateSimulationSystemGroup))]
 public partial class BallBlockPaddleSystemGroup : ComponentSystemGroup {}

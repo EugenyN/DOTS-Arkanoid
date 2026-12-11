@@ -16,7 +16,7 @@ public partial struct CatchPowerUpSystem : ISystem
     {
         var ecbSystem = SystemAPI.GetSingleton<EndSimulationEntityCommandBufferSystem.Singleton>();
         
-        new BreakPowerUpJob
+        new CatchPowerUpJob
         {
             Ecb = ecbSystem.CreateCommandBuffer(state.WorldUnmanaged),
             BallStuckToPaddleLookup = SystemAPI.GetComponentLookup<BallStuckToPaddle>()
@@ -24,7 +24,7 @@ public partial struct CatchPowerUpSystem : ISystem
     }
     
     [BurstCompile]
-    public partial struct BreakPowerUpJob : IJobEntity
+    public partial struct CatchPowerUpJob : IJobEntity
     {
         public EntityCommandBuffer Ecb;
         [ReadOnly] public ComponentLookup<BallStuckToPaddle> BallStuckToPaddleLookup;

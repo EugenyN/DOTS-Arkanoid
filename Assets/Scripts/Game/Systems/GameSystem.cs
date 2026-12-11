@@ -1,9 +1,11 @@
 using Unity.Collections;
 using Unity.Entities;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
+[AutoStaticsCleanup]
 [UpdateInGroup(typeof(GameStateSystemGroup))]
-partial struct GameSystem : ISystem, ISystemStartStop
+public partial struct GameSystem : ISystem, ISystemStartStop
 {
     public void OnCreate(ref SystemState state)
     {
